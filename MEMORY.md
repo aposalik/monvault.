@@ -30,28 +30,18 @@ Salik wants to understand and review every meaningful change. Work in small slic
 
 - Use **Monad testnet** with native **test MON** from a faucet.
 - Buyer and seller use separate disposable **MetaMask** wallets.
-- Shipping uses a clearly-labelled **demo tracking reference** stored privately off-chain; no carrier API is required.
-- Each escrow order contains one product and one seller.
-- A seller marks an order shipped, starting a **5-minute buyer review window**.
-- Buyer may confirm delivery for an immediate payout, or open a dispute to freeze funds.
-- If the five-minute window ends without a dispute, the seller may claim the escrow with `claimAfterTimeout`.
-- Disputes have no automatic/admin resolution in the MVP; funds remain frozen.
-
-## MVP contract states
-
-`PAID → SHIPPED → COMPLETED`
-
-Alternative path: `SHIPPED → DISPUTED`. A `SHIPPED` order with an expired review window can also be completed by the seller's timeout claim.
-
-## Team ownership
-
-- **Abdullah Salik:** smart contract, wallet/chain integration, testnet deployment, and technical demo.
-- **Fahad Faisal:** homepage and commerce pages, seeded product/off-chain tracking flow, responsive presentation.
-- Shared: three-path end-to-end verification and final demo rehearsal.
+- Product catalog and shipping metadata are managed via a **PostgreSQL** database (Supabase / Postgres).
+- Customer store is a clean, authentic e-commerce marketplace (Trendyol-style) with category filters, search, and prices in native **MON**.
+- Cart operates reactively with live badge counter and starts empty before adding items.
+- Dedicated customer order tracking route at `/track`.
+- Header is strictly minimal: Home, Shop, Track, and a Cart icon. Premature text tabs (Cart, Checkout, Seller View) are excluded.
+- Seller View is decoupled into an independent merchant portal (`/seller`) connected to the same PostgreSQL database.
+- No "demo" gimmick widgets, fake timers, or runbook bars.
+- Smart contract manages immutable escrow rules (`PAID → SHIPPED → COMPLETED` or `DISPUTED`).
 
 ## Open decisions
 
-- Will off-chain shipping/order metadata use seeded JSON or Supabase Postgres?
+- PostgreSQL hosting (Supabase cloud instance or local/containerized Postgres).
 - Confirm the organizer's currently recommended testnet faucet/RPC at the event.
 
 ## Current implementation state

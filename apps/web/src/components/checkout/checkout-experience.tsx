@@ -10,6 +10,7 @@ import { StatusChip } from "@/components/ui/status-chip";
 import { Surface } from "@/components/ui/surface";
 import { useCartSelection } from "@/data/cart-store";
 import { getDefaultProduct, getProductBySlug } from "@/data/catalog";
+import { getExplorerTxUrl, submitCreateOrderOnChain } from "@/lib/chain/client";
 import {
   buildOpaqueOrderRefPreview,
   type CheckoutActionState,
